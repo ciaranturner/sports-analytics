@@ -74,6 +74,7 @@ def test_final_status_per_sport():
     assert _nba_game().is_final()
     assert not _nba_game(status="4th Qtr").is_final()
     assert _nfl_game().is_final()
+    assert _nfl_game(status="Final/OT").is_final()
     assert _mlb_game().is_final()
     assert not _mlb_game(status="STATUS_POSTPONED").is_final()
 

@@ -70,7 +70,7 @@ class NFLApiGame(BaseModel):
     visitor_team_score: int | None
 
     def is_final(self) -> bool:
-        return self.status == "Final"
+        return self.status.startswith("Final")
 
     def is_excluded(self) -> bool:
         return False
