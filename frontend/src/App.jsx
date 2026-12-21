@@ -1,6 +1,10 @@
-import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import {
+  BrowserRouter as Router,
+  Navigate,
+  Route,
+  Routes,
+} from 'react-router-dom';
 import Nav from './components/Nav.jsx';
-import Homepage from './pages/Homepage.jsx';
 import StandingsPage from './pages/StandingsPage.jsx';
 import TeamPage from './pages/TeamPage.jsx';
 import NotFound from './pages/NotFound.jsx';
@@ -11,7 +15,7 @@ function App() {
     <Router>
       <Nav />
       <Routes>
-        <Route path="/" element={<Homepage />} />
+        <Route path="/" element={<Navigate to="/nba" replace />} />
         {Object.keys(LEAGUES).map((league) => (
           <Route key={league} path={league}>
             <Route
