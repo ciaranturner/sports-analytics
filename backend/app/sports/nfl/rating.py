@@ -1,11 +1,13 @@
 import math
 
-K_FACTOR = 20
+K_FACTOR = 40
+HOME_ADVANTAGE = 20
+TYPICAL_MARGIN = 8
 MAX_MOV_MULTIPLIER = 2.0
 
 
 def process_game(game, home_team, away_team, home_rating, away_rating):
-    expected_home_win = 1 / (1 + 10 ** (-(home_rating + home_team.home_adv - away_rating) / 400))
+    expected_home_win = 1 / (1 + 10 ** (-(home_rating + HOME_ADVANTAGE - away_rating) / 400))
 
     if game.home_score > game.away_score:
         actual = 1.0
@@ -15,7 +17,7 @@ def process_game(game, home_team, away_team, home_rating, away_rating):
         actual = 0.5
 
     margin = abs(game.home_score - game.away_score)
-    mov_multiplier = min(math.log2(margin + 1), MAX_MOV_MULTIPLIER) if margin > 0 else 1.0
+    mov_multiplier = min(math.log2(margin / TYPICAL_MARGIN + 1), MAX_MOV_MULTIPLIER) if margin > 0 else 1.0
     change = K_FACTOR * mov_multiplier * (actual - expected_home_win)
 
     return {
