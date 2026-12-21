@@ -93,6 +93,11 @@
   color: var(--accent-color);
 }
 
+.standings th:first-child,
+.standings td.team-name {
+  border-right: 1px solid var(--border-subtle-color);
+}
+
 .standings td.team-name {
   background-color: var(--bg-color);
   text-align: left;
