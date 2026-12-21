@@ -2,7 +2,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1rem 2rem;
+  padding: 0.5rem 2rem;
   background: linear-gradient(
     90deg,
     var(--brand-start-color) 0%,
@@ -14,7 +14,7 @@
 }
 
 .main-nav .logo img {
-  height: 40px;
+  height: 28px;
   width: auto;
 }
 
