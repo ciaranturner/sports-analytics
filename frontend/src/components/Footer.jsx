@@ -3,10 +3,7 @@ import './Footer.css';
 function Footer() {
   return (
     <footer className="site-footer">
-      <span>
-        CatElo (a variation of the standard Elo) ratings for the NBA, NFL and
-        MLB
-      </span>
+      <span>CatElo: a variation of standard Elo</span>
       <span>
         Data from{' '}
         <a href="https://www.balldontlie.io" target="_blank" rel="noreferrer">
