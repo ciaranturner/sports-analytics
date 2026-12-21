@@ -1,0 +1,19 @@
+.site-footer {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: auto;
+  padding: 1.5rem 2rem;
+  border-top: 1px solid var(--border-subtle-color);
+  color: var(--muted-color);
+  font-size: 0.85rem;
+}
+
+.site-footer a {
+  color: var(--muted-color);
+  text-decoration: underline;
+}
+
+.site-footer a:hover {
+  color: var(--text-color);
+}

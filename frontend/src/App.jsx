@@ -4,6 +4,7 @@ import {
   Route,
   Routes,
 } from 'react-router-dom';
+import Footer from './components/Footer.jsx';
 import Nav from './components/Nav.jsx';
 import StandingsPage from './pages/StandingsPage.jsx';
 import TeamPage from './pages/TeamPage.jsx';
@@ -30,6 +31,7 @@ function App() {
         ))}
         <Route path="*" element={<NotFound />} />
       </Routes>
+      <Footer />
     </Router>
   );
 }
