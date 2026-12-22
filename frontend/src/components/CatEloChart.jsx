@@ -21,7 +21,9 @@ function CatEloChart({ history }) {
     <div className="chart-container">
       <h2>CatElo Rating Over Time</h2>
       <ResponsiveContainer width="100%" height={400}>
-        <LineChart data={chartData}>
+        <LineChart
+          data={chartData}
+          margin={{ top: 5, right: 32, bottom: 5, left: 5 }}>
           <CartesianGrid strokeDasharray="3 3" stroke={CHART_COLORS.grid} />
           <XAxis
             dataKey="date"
