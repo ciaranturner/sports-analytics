@@ -72,3 +72,17 @@ def test_unknown_sport_is_422(client):
     response = client.get("/nhl/seasons")
 
     assert response.status_code == 422
+
+
+def test_responses_are_cached_by_the_cdn(client, session):
+    _season(session)
+
+    for path in ("/nba/seasons", "/nba/seasons/2025/teams", "/nba/seasons/2025/teams/BOS"):
+        assert "s-maxage=3600" in client.get(path).headers["cache-control"]
+
+
+def test_errors_are_not_cached(client, session):
+    _season(session)
+
+    assert "cache-control" not in client.get("/nba/seasons/2025/teams/XYZ").headers
+    assert "cache-control" not in client.get("/nhl/seasons").headers

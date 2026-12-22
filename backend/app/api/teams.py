@@ -1,11 +1,18 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Response
 
 from app.api.deps import DbSession
 from app.schemas.teams import TeamDetail, TeamStanding
 from app.services.stats import catelo_history, seasons, standings, team_by_abbreviation
 from app.sports.config import SPORTS, Sport
 
-router = APIRouter()
+CACHE_CONTROL = "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400"
+
+
+def cache_response(response: Response) -> None:
+    response.headers["Cache-Control"] = CACHE_CONTROL
+
+
+router = APIRouter(dependencies=[Depends(cache_response)])
 
 
 @router.get("/{sport}/seasons", response_model=list[int])
