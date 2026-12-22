@@ -3,24 +3,16 @@
 :root {
   --bg-color: #000000;
   --text-color: #ffffff;
-  --accent-color: #ffa600;
-  --accent-hover-color: rgba(255, 166, 0, 0.311);
-  --highlight-color: #ffcc66;
-  --highlight-light-color: #ffeb99;
+  --accent-color: #ff5500;
+  --accent-hover-color: rgba(255, 85, 0, 0.3);
   --muted-color: #aaa;
   --surface-color: rgba(255, 255, 255, 0.05);
   --surface-subtle-color: rgba(255, 255, 255, 0.03);
   --border-subtle-color: rgba(255, 255, 255, 0.25);
-  --header-shade-color: rgba(0, 0, 0, 0.2);
   --hover-color: #1a1a1a;
   --logo-bg-color: #f0f0f0;
-  --brand-start-color: hsla(4, 93%, 67%, 1);
-  --brand-end-color: hsla(29, 86%, 52%, 1);
-  --title-gradient: linear-gradient(
-    0deg,
-    var(--brand-start-color) 0%,
-    var(--brand-end-color) 100%
-  );
+  --nav-color: #111111;
+  --header-color: #161616;
 }
 
 html {
@@ -50,10 +42,7 @@ h1,
 h2,
 h3 {
   text-align: center;
-  background: var(--title-gradient);
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--text-color);
   font-weight: 700;
   margin: 0.5em 0.25em;
 }

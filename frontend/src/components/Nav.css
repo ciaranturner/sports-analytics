@@ -3,12 +3,8 @@
   justify-content: space-between;
   align-items: center;
   padding: 0.5rem 2rem;
-  background: linear-gradient(
-    90deg,
-    var(--brand-start-color) 0%,
-    var(--brand-end-color) 100%
-  );
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  background-color: var(--nav-color);
+  border-bottom: 2px solid var(--accent-color);
   color: var(--text-color);
   transition: all 0.2s ease;
 }
@@ -38,7 +34,7 @@
   height: 2px;
   bottom: -4px;
   left: 0;
-  background-color: var(--highlight-color);
+  background-color: var(--accent-color);
   transition: width 0.3s ease;
 }
 
@@ -46,7 +42,11 @@
   width: 100%;
 }
 
+.main-nav .nav-links a.active {
+  color: var(--accent-color);
+}
+
 .main-nav .nav-links a:hover {
-  color: var(--highlight-light-color);
+  color: var(--accent-color);
   transform: scale(1.05);
 }

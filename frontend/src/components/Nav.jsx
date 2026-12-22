@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 import { LEAGUES } from '../lib/leagues.js';
 import './Nav.css';
 
@@ -11,9 +11,9 @@ function Nav() {
         </div>
         <div className="nav-links">
           {Object.keys(LEAGUES).map((league) => (
-            <Link key={league} to={`/${league}`}>
+            <NavLink key={league} to={`/${league}`}>
               {league.toUpperCase()}
-            </Link>
+            </NavLink>
           ))}
         </div>
       </nav>

@@ -6,9 +6,9 @@
 
 .back-button {
   display: inline-block;
-  background: var(--title-gradient);
+  background-color: var(--header-color);
   color: var(--text-color);
-  border: none;
+  border: 1px solid var(--border-subtle-color);
   padding: 0.75em 1.5em;
   border-radius: 8px;
   font-weight: 500;

@@ -23,13 +23,15 @@
 
 .standings th {
   box-sizing: border-box;
-  background:
-    linear-gradient(var(--header-shade-color), var(--header-shade-color)),
-    var(--title-gradient);
-  color: var(--text-color);
+  background-color: var(--header-color);
+  color: var(--muted-color);
+  border-bottom: 2px solid var(--accent-color);
   padding: 1em 1.5em 1em 0.75em;
   text-align: center;
+  font-size: 0.8em;
   font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
   position: relative;
   white-space: nowrap;
 }
