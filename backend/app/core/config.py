@@ -9,6 +9,7 @@ class Settings(BaseSettings):
     db_host: str = "localhost"
     db_port: str = "3306"
     db_name: str = "sportsdb"
+    db_ssl_ca: str | None = None
 
     balldontlie_api_key: str | None = None
 
@@ -22,6 +23,7 @@ DB_PASSWORD = settings.db_password
 DB_HOST = settings.db_host
 DB_PORT = settings.db_port
 DB_NAME = settings.db_name
+DB_SSL_CA = settings.db_ssl_ca
 
 BALLDONTLIE_API_KEY = settings.balldontlie_api_key
 
