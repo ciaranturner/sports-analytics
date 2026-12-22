@@ -87,21 +87,17 @@ function StandingsPage({ league }) {
   return (
     <>
       <h1>{title}</h1>
-      <div className="season-picker">
-        <label>
-          Season{' '}
-          <select
-            value={season}
-            onChange={(event) =>
-              setSearchParams({ season: event.target.value })
-            }>
-            {seasons.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
-        </label>
+      <div className="season-picker" role="group" aria-label="Season">
+        {seasons.map((option) => (
+          <button
+            key={option}
+            type="button"
+            className={String(option) === String(season) ? 'active' : ''}
+            aria-pressed={String(option) === String(season)}
+            onClick={() => setSearchParams({ season: option })}>
+            {option}
+          </button>
+        ))}
       </div>
       <div className="standings">
         <div className="table-wrapper">
