@@ -105,7 +105,9 @@
 .standings td.team-name {
   background-color: var(--bg-color);
   text-align: left;
-  transition: all 0.2s;
+  transition:
+    background-color 0.2s,
+    transform 0.2s;
 }
 
 .standings td.team-name a {
