@@ -109,8 +109,31 @@ def test_catelo_history_is_from_the_teams_side(session):
 
     assert [entry["catelo"] for entry in history] == [1010.0, 998.0]
     assert [entry["home"] for entry in history] == [True, False]
-    assert [entry["score"] for entry in history] == ["110-100", "95-105"]
+    assert [(entry["team_score"], entry["opponent_score"]) for entry in history] == [(110, 100), (95, 105)]
     assert [entry["opponent"] for entry in history] == ["NYK", "NYK"]
+
+
+def test_catelo_history_keeps_tied_scores(session):
+    add_team(session, NFL, 1, "KC")
+    add_team(session, NFL, 2, "BUF")
+    add_game(session, NFL, 10, 1, 1, 2, 20, 20)
+    add_rating(session, NFL, 10, 1000.0, 1000.0)
+
+    history = catelo_history(session, NFL, 2, 2025)
+
+    assert [(entry["team_score"], entry["opponent_score"]) for entry in history] == [(20, 20)]
+
+
+def test_catelo_history_leaves_out_unrated_games(session):
+    add_team(session, NBA, 1, "BOS")
+    add_team(session, NBA, 2, "NYK")
+    add_game(session, NBA, 10, 1, 1, 2, 110, 100)
+    add_game(session, NBA, 11, 2, 2, 1, 120, 80)
+    add_rating(session, NBA, 10, 1010.0, 990.0)
+
+    history = catelo_history(session, NBA, 1, 2025)
+
+    assert len(history) == 1
 
 
 def test_team_by_abbreviation(session):

@@ -39,7 +39,14 @@ def test_team_detail(client, session):
     assert body["team"]["abbreviation"] == "BOS"
     assert body["team"]["current_catelo"] == 1010.0
     assert body["history"] == [
-        {"date": "2025-11-01", "catelo": 1010.0, "opponent": "NYK", "home": True, "score": "110-100"}
+        {
+            "date": "2025-11-01",
+            "catelo": 1010.0,
+            "opponent": "NYK",
+            "home": True,
+            "team_score": 110,
+            "opponent_score": 100,
+        }
     ]
 
 

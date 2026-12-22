@@ -27,7 +27,8 @@ class GameHistoryEntry(BaseModel):
     catelo: float
     opponent: str
     home: bool
-    score: str
+    team_score: int
+    opponent_score: int
 
 
 class TeamDetail(BaseModel):
