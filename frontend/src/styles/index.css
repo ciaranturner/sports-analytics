@@ -41,6 +41,11 @@ body {
   min-height: 100vh;
 }
 
+main {
+  flex: 1;
+  padding-bottom: 3rem;
+}
+
 h1,
 h2,
 h3 {

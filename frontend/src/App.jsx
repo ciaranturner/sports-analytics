@@ -15,22 +15,24 @@ function App() {
   return (
     <Router>
       <Nav />
-      <Routes>
-        <Route path="/" element={<Navigate to="/nba" replace />} />
-        {Object.keys(LEAGUES).map((league) => (
-          <Route key={league} path={league}>
-            <Route
-              index
-              element={<StandingsPage key={league} league={league} />}
-            />
-            <Route
-              path="team/:abbreviation"
-              element={<TeamPage league={league} />}
-            />
-          </Route>
-        ))}
-        <Route path="*" element={<NotFound />} />
-      </Routes>
+      <main>
+        <Routes>
+          <Route path="/" element={<Navigate to="/nba" replace />} />
+          {Object.keys(LEAGUES).map((league) => (
+            <Route key={league} path={league}>
+              <Route
+                index
+                element={<StandingsPage key={league} league={league} />}
+              />
+              <Route
+                path="team/:abbreviation"
+                element={<TeamPage league={league} />}
+              />
+            </Route>
+          ))}
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
       <Footer />
     </Router>
   );
