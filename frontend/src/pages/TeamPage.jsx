@@ -4,16 +4,19 @@ import { getSeasons, getTeam } from '../lib/api.js';
 import { LEAGUES } from '../lib/leagues.js';
 import TeamHeader from '../components/TeamHeader.jsx';
 import CatEloChart from '../components/CatEloChart.jsx';
-import RecentGames from '../components/RecentGames.jsx';
+import GameLog from '../components/GameLog.jsx';
 import './TeamPage.css';
 
-function TeamPage({ league }) {
-  const { abbreviation } = useParams();
+function TeamDetail({ league, abbreviation }) {
   const [searchParams] = useSearchParams();
   const season = searchParams.get('season');
   const [teamData, setTeamData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   useEffect(() => {
     getSeasons(league)
@@ -49,12 +52,24 @@ function TeamPage({ league }) {
       {history.length > 0 ? (
         <>
           <CatEloChart history={history} />
-          <RecentGames history={history} />
+          <GameLog league={league} history={history} />
         </>
       ) : (
         <div className="no-data">No game history available</div>
       )}
     </div>
+  );
+}
+
+function TeamPage({ league }) {
+  const { abbreviation } = useParams();
+
+  return (
+    <TeamDetail
+      key={abbreviation}
+      league={league}
+      abbreviation={abbreviation}
+    />
   );
 }
 

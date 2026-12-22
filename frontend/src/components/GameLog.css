@@ -1,0 +1,96 @@
+.game-log {
+  margin-top: 3em;
+}
+
+.game-log h2 {
+  margin-bottom: 1em;
+}
+
+.game-log .table-wrapper {
+  overflow-x: auto;
+}
+
+.game-log table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  min-width: 560px;
+  table-layout: fixed;
+  border: 1px solid var(--border-subtle-color);
+  border-radius: 12px;
+  font-size: 15px;
+  overflow: hidden;
+}
+
+.game-log th {
+  background-color: var(--header-color);
+  color: var(--muted-color);
+  border-bottom: 2px solid var(--accent-color);
+  padding: 1em;
+  font-size: 0.8em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.game-log td {
+  border-bottom: 1px solid var(--border-subtle-color);
+  padding: 0.5em 1em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.game-log tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.game-log td.game-date {
+  color: var(--muted-color);
+}
+
+.game-log .game-opponent a {
+  display: grid;
+  grid-template-columns: 24px 38px 40px;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  text-align: left;
+}
+
+.game-log .game-opponent a:hover {
+  color: var(--accent-color);
+}
+
+.game-log .game-location {
+  color: var(--muted-color);
+  text-align: right;
+}
+
+.game-log .game-opponent img {
+  height: 32px;
+  width: 32px;
+  background-color: var(--logo-bg-color);
+  border-radius: 6px;
+  padding: 3px;
+  object-fit: contain;
+}
+
+.game-log .game-result {
+  display: inline-block;
+  width: 1.75em;
+  font-weight: 700;
+}
+
+.game-log .result-W {
+  color: var(--win-color);
+}
+
+.game-log .result-L {
+  color: var(--loss-color);
+}
+
+.game-log td.game-catelo {
+  color: var(--accent-color);
+  font-weight: 700;
+}

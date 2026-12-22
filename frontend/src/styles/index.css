@@ -6,6 +6,8 @@
   --accent-color: #ff5500;
   --accent-hover-color: rgba(255, 85, 0, 0.3);
   --muted-color: #aaa;
+  --win-color: #22c55e;
+  --loss-color: #f43f5e;
   --surface-color: rgba(255, 255, 255, 0.05);
   --surface-subtle-color: rgba(255, 255, 255, 0.03);
   --border-subtle-color: rgba(255, 255, 255, 0.25);
