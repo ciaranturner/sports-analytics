@@ -21,7 +21,7 @@ Custom Elo ("CatElo") ratings for NBA, NFL, and MLB. FastAPI + MySQL backend, Re
 
 ## ToDo
 
-- deploy: database on TiDB Cloud, API on Render, frontend on Cloudflare Pages
+- deploy: database on TiDB Cloud, API and frontend on Vercel
 - move the daily update to github actions
 - expected wins, plus best wins and worst losses per team
 - backfill past seasons
