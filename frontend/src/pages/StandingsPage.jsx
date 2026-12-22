@@ -68,10 +68,10 @@ function StandingsPage({ league }) {
     return direction === 'ascending' ? difference : -difference;
   });
 
-  const sortableHeader = (key, label) => (
+  const sortableHeader = (key, label, className = '') => (
     <th
       aria-sort={sortConfig.key === key ? sortConfig.direction : undefined}
-      className={`sortable ${sortConfig.key === key ? (sortConfig.direction === 'ascending' ? 'sort-asc' : 'sort-desc') : ''}`}>
+      className={`sortable ${className} ${sortConfig.key === key ? (sortConfig.direction === 'ascending' ? 'sort-asc' : 'sort-desc') : ''}`}>
       <button onClick={() => sortBy(key)}>{label}</button>
     </th>
   );
@@ -103,24 +103,40 @@ function StandingsPage({ league }) {
         <div className="table-wrapper">
           <table>
             <colgroup>
+              <col className="rank-column" />
               <col className="team-column" />
             </colgroup>
             <thead>
+              <tr className="group-row">
+                <th colSpan={2} className="team-heading"></th>
+                <th></th>
+                <th
+                  colSpan={hasTies ? 4 : 3}
+                  scope="colgroup"
+                  className="group-start">
+                  Record
+                </th>
+                <th colSpan={3} scope="colgroup" className="group-start">
+                  Scoring
+                </th>
+              </tr>
               <tr>
-                <th>Team</th>
+                <th className="rank-heading">#</th>
+                <th className="team-heading">Team</th>
                 {sortableHeader('catelo', 'CatElo')}
-                {sortableHeader('wins', 'Wins')}
+                {sortableHeader('wins', 'Wins', 'group-start')}
                 {sortableHeader('losses', 'Losses')}
                 {hasTies && sortableHeader('ties', 'Ties')}
                 {sortableHeader('winPercentage', 'Win %')}
-                {sortableHeader('pointsForPerGame', 'PPG')}
+                {sortableHeader('pointsForPerGame', 'PPG', 'group-start')}
                 {sortableHeader('pointsAgainstPerGame', 'Opp PPG')}
                 {sortableHeader('pointsDifferential', 'Diff')}
               </tr>
             </thead>
             <tbody>
-              {sortedTeams.map((team) => (
+              {sortedTeams.map((team, index) => (
                 <tr key={team.id}>
+                  <td className="rank">{index + 1}</td>
                   <td className="team-name">
                     <Link
                       to={`/${league}/team/${team.abbreviation}?season=${season}`}>
@@ -132,11 +148,13 @@ function StandingsPage({ league }) {
                     </Link>
                   </td>
                   <td className="catelo">{formatCatelo(team.catelo)}</td>
-                  <td>{team.wins}</td>
+                  <td className="group-start">{team.wins}</td>
                   <td>{team.losses}</td>
                   {hasTies && <td>{team.ties}</td>}
                   <td>{team.winPercentage.toFixed(1)}</td>
-                  <td>{team.pointsForPerGame.toFixed(1)}</td>
+                  <td className="group-start">
+                    {team.pointsForPerGame.toFixed(1)}
+                  </td>
                   <td>{team.pointsAgainstPerGame.toFixed(1)}</td>
                   <td>{team.pointsDifferential.toFixed(1)}</td>
                 </tr>

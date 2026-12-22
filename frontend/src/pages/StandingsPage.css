@@ -17,6 +17,10 @@
   margin: auto;
 }
 
+.standings .rank-column {
+  width: 5%;
+}
+
 .standings .team-column {
   width: 30%;
 }
@@ -34,6 +38,16 @@
   letter-spacing: 0.06em;
   position: relative;
   white-space: nowrap;
+}
+
+.standings th.rank-heading {
+  padding: 1em;
+}
+
+.standings .group-row th {
+  border-bottom: none;
+  padding: 1em 1em 0;
+  color: var(--text-color);
 }
 
 .standings th.sortable {
@@ -78,8 +92,9 @@
 .standings td {
   background-color: var(--bg-color);
   border-bottom: 1px solid var(--border-subtle-color);
-  padding: 0.5em 1em;
+  padding: 0.5em 1.2em 0.5em 0.6em;
   text-align: center;
+  font-variant-numeric: tabular-nums;
   transition: background-color 0.2s;
   white-space: nowrap;
 }
@@ -97,13 +112,23 @@
   color: var(--accent-color);
 }
 
-.standings th:first-child,
+.standings td.rank {
+  padding: 0.5em 1em;
+  color: var(--muted-color);
+}
+
+.standings th.team-heading,
 .standings td.team-name {
   border-right: 1px solid var(--border-subtle-color);
 }
 
+.standings .group-start {
+  border-left: 1px solid var(--border-subtle-color);
+}
+
 .standings td.team-name {
   background-color: var(--bg-color);
+  padding: 0.5em 1em;
   text-align: left;
   transition:
     background-color 0.2s,
